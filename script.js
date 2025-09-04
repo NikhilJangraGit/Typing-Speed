@@ -61,7 +61,7 @@ function calculateResults() {
         alert("Error");
     }
     const accuracy = Math.round((correctChars / originalText.length) * 100);
-    if(accuracy>80){
+    if(accuracy>95){
         startTest();
         alert(`Congrats you have ${accuracy}% Accuracy`);
     }
@@ -85,3 +85,4 @@ inputText.addEventListener("focus", () => {
         timer = setInterval(updateTimer, 1000);
     }
 });
+
