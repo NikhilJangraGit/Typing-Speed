@@ -56,10 +56,18 @@ function calculateResults() {
     for (let i = 0; i < typedText.length; i++) {
         if (typedText[i] === originalText[i]) correctChars++;
     }
+    if(typedText.length>originalText.length+5){
+        startTest();
+        alert("Error");
+    }
     const accuracy = Math.round((correctChars / originalText.length) * 100);
-
+    if(accuracy>80){
+        startTest();
+        alert(`Congrats you have ${accuracy}% Accuracy`);
+    }
     wpmElement.textContent = wpm;
     accuracyElement.textContent = accuracy;
+    
 }
 
 inputText.addEventListener("input", calculateResults);
